@@ -1,0 +1,65 @@
+{
+  "project_id": "DEMO",
+  "revision": "r01",
+  "target_sha256": "",
+  "readback_sha256": "",
+  "reviewer": "",
+  "reviews": [
+    {
+      "id": "A",
+      "view": "FRONT",
+      "reference": {
+        "file": "ref.png",
+        "sha256": ""
+      },
+      "preview": {
+        "file": "preview.png",
+        "sha256": ""
+      },
+      "camera": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "shape": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "surface": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "placement": {
+        "result": "UNKNOWN",
+        "note": ""
+      }
+    },
+    {
+      "id": "B",
+      "view": "FRONT",
+      "reference": {
+        "file": "ref.png",
+        "sha256": ""
+      },
+      "preview": {
+        "file": "preview.png",
+        "sha256": ""
+      },
+      "camera": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "shape": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "surface": {
+        "result": "UNKNOWN",
+        "note": ""
+      },
+      "placement": {
+        "result": "UNKNOWN",
+        "note": ""
+      }
+    }
+  ]
+}

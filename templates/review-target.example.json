@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "DEMO",
+    "name": "纯合成数据，非工程证据",
+    "status": "sample",
+    "revision": "r01",
+    "target_application": "blender",
+    "canonical_units": "mm",
+    "coordinate_system": {
+      "origin": "A1",
+      "x_axis": "right",
+      "y_axis": "forward",
+      "z_axis": "vertical",
+      "handedness": "right",
+      "rotation_unit": "degrees"
+    },
+    "tolerance_mm": 2,
+    "tolerance_deg": 0.1,
+    "calibration": {
+      "source": "BASE",
+      "tolerance_mm": 1,
+      "controls": [
+        {
+          "label": "A1-A2",
+          "reference_mm": 4200,
+          "observed_mm": 4200
+        },
+        {
+          "label": "A1-B1",
+          "reference_mm": 3600,
+          "observed_mm": 3600.5
+        }
+      ]
+    },
+    "clearances": [
+      {
+        "a": "A",
+        "b": "B",
+        "min_mm": 800
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "BASE",
+      "roles": [
+        "BASE_GEOMETRY"
+      ],
+      "path": "sources/base.dxf",
+      "media_type": "dxf"
+    },
+    {
+      "id": "DETAIL",
+      "roles": [
+        "OBJECT_GEOMETRY",
+        "MATERIAL_APPEARANCE",
+        "CAMERA_VIEW"
+      ],
+      "path": "sources/dimensioned.png",
+      "media_type": "image"
+    }
+  ],
+  "buildings": [],
+  "levels": [],
+  "rooms": [],
+  "objects": [
+    {
+      "id": "A",
+      "name": "合成展台 A",
+      "category": "display",
+      "status": "sample",
+      "source_refs": [
+        "BASE",
+        "DETAIL"
+      ],
+      "source_view_refs": [
+        "FRONT"
+      ],
+      "evidence_class": "DERIVED",
+      "pivot": "bottom_center",
+      "dimensions_mm": {
+        "width": 600,
+        "depth": 400,
+        "height": 700
+      },
+      "transform_mm_deg": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visible_features": [
+        "单块矩形台面",
+        "黑色金属底座"
+      ],
+      "required_parts": {
+        "Top": 1,
+        "Base": 1
+      },
+      "material_ids": [
+        "Slate",
+        "Black"
+      ],
+      "provenance": {
+        "size.width": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D1"
+        },
+        "size.depth": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D2"
+        },
+        "size.height": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D3"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "合成展台 B",
+      "category": "display",
+      "status": "sample",
+      "source_refs": [
+        "BASE",
+        "DETAIL"
+      ],
+      "source_view_refs": [
+        "FRONT"
+      ],
+      "evidence_class": "DERIVED",
+      "pivot": "bottom_center",
+      "dimensions_mm": {
+        "width": 600,
+        "depth": 400,
+        "height": 700
+      },
+      "transform_mm_deg": {
+        "position": [
+          1400,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visible_features": [
+        "单块矩形台面",
+        "黑色金属底座"
+      ],
+      "required_parts": {
+        "Top": 1,
+        "Base": 1
+      },
+      "material_ids": [
+        "Slate",
+        "Black"
+      ],
+      "provenance": {
+        "size.width": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D1"
+        },
+        "size.depth": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D2"
+        },
+        "size.height": {
+          "class": "MEASURED",
+          "source": "DETAIL",
+          "note": "合成尺寸标注 D3"
+        }
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "FRONT",
+      "source": "DETAIL",
+      "locator": "入口正视双台，D1–D3 详图"
+    }
+  ],
+  "decisions": [],
+  "issues": [],
+  "outputs": [],
+  "qa": {}
+}

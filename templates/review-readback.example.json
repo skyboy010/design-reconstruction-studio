@@ -1,0 +1,70 @@
+{
+  "project_id": "DEMO",
+  "revision": "r01",
+  "application": "blender",
+  "units": "mm",
+  "native_file": "synthetic.blend",
+  "reopened": true,
+  "objects": [
+    {
+      "id": "A",
+      "pivot": "bottom_center",
+      "dimensions_mm": {
+        "width": 600,
+        "depth": 400,
+        "height": 700
+      },
+      "transform_mm_deg": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "material_ids": [
+        "Slate",
+        "Black"
+      ],
+      "part_counts": {
+        "Top": 1,
+        "Base": 1
+      },
+      "proxy": false
+    },
+    {
+      "id": "B",
+      "pivot": "bottom_center",
+      "dimensions_mm": {
+        "width": 600,
+        "depth": 400,
+        "height": 700
+      },
+      "transform_mm_deg": {
+        "position": [
+          1400,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "material_ids": [
+        "Slate",
+        "Black"
+      ],
+      "part_counts": {
+        "Top": 1,
+        "Base": 1
+      },
+      "proxy": false
+    }
+  ]
+}

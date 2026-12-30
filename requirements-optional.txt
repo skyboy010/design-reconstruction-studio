@@ -1,0 +1,5 @@
+# Optional helper dependencies; install only what you need in a separate venv.
+Pillow>=10.0
+numpy>=1.26
+py360convert>=1.0
+ezdxf>=1.3

@@ -1,0 +1,45 @@
+{
+  "project_id": "SR-TEST",
+  "revision": "r01",
+  "units": "mm",
+  "application": "blender",
+  "native_file": "sr-test.sr-live.blend",
+  "reopened": true,
+  "renderer": "CYCLES",
+  "objects": [
+    {
+      "id": "SOFA-01",
+      "room_id": "RM-01",
+      "model_id": null,
+      "material_ids": [
+        "Linen_Oat",
+        "Oak"
+      ],
+      "part_counts": {
+        "Arm": 2,
+        "Back": 3,
+        "Base": 1,
+        "Foot": 4,
+        "Seat": 3
+      },
+      "proxy": true,
+      "dimensions_mm": {
+        "width": 2100.0001,
+        "depth": 900.0,
+        "height": 800.0
+      },
+      "transform_mm_deg": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "PRJ-001",
+    "name": "Example multi-room reconstruction",
+    "status": "intake",
+    "target_application": "3ds_max",
+    "target_version": "verify-at-runtime",
+    "renderer": "Corona 12 (verify-at-runtime)",
+    "canonical_units": "mm",
+    "coordinate_system": {
+      "origin": "CAD grid intersection A-1",
+      "x_axis": "plan-right",
+      "y_axis": "plan-up",
+      "z_axis": "vertical",
+      "handedness": "right",
+      "rotation_unit": "degrees"
+    }
+  },
+  "sources": [
+    {
+      "id": "SRC-001",
+      "path": "sources/cad/plan.dxf",
+      "media_type": "dxf",
+      "roles": [
+        "BASE_GEOMETRY"
+      ],
+      "building_id": "BLD-001",
+      "level_id": "LVL-001",
+      "authority": "high_for_dimensioned_plan_geometry",
+      "limitations": [],
+      "status": "registered"
+    },
+    {
+      "id": "SRC-002",
+      "path": "sources/panoramas/living-room.jpg",
+      "media_type": "equirectangular_panorama",
+      "roles": [
+        "OBJECT_GEOMETRY",
+        "MATERIAL_APPEARANCE",
+        "CAMERA_VIEW"
+      ],
+      "building_id": "BLD-001",
+      "level_id": "LVL-001",
+      "room_id": "RM-001",
+      "limitations": [
+        "unknown_metric_scale",
+        "occluded_back_surfaces"
+      ],
+      "status": "registered"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "BLD-001",
+      "name": "Building 1"
+    }
+  ],
+  "levels": [
+    {
+      "id": "LVL-001",
+      "building_id": "BLD-001",
+      "name": "Ground"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "RM-001",
+      "level_id": "LVL-001",
+      "name": "Living room",
+      "boundary_evidence": "SRC-001"
+    }
+  ],
+  "objects": [
+    {
+      "id": "OBJ-001",
+      "name": "Three-seat sofa",
+      "category": "furniture",
+      "room_id": "RM-001",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "identity_status": "visually_identified",
+      "evidence_class": "INFERRED",
+      "dimensions_mm": {
+        "width": null,
+        "depth": null,
+        "height": null
+      },
+      "transform_mm_deg": {
+        "position": [
+          null,
+          null,
+          null
+        ],
+        "rotation": [
+          0,
+          0,
+          null
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visible_features": [
+        "three seat cushions",
+        "loose back cushions"
+      ],
+      "unknown_features": [
+        "rear construction",
+        "underside"
+      ],
+      "status": "needs_measurement_or_estimate"
+    }
+  ],
+  "views": [],
+  "decisions": [],
+  "issues": [],
+  "outputs": [],
+  "qa": {
+    "status": "not_started",
+    "last_report": null
+  }
+}

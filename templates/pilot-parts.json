@@ -1,0 +1,96 @@
+{
+  "project_id": "DEMO",
+  "revision": "r01",
+  "palette": {
+    "Slate": [
+      0.23,
+      0.28,
+      0.3,
+      0.35,
+      0.05
+    ],
+    "Black": [
+      0.025,
+      0.03,
+      0.04,
+      0.31,
+      0.6
+    ]
+  },
+  "objects": {
+    "A": {
+      "proxy": false,
+      "parts": [
+        {
+          "label": "Base",
+          "type": "box",
+          "center_mm": [
+            0,
+            0,
+            328
+          ],
+          "size_mm": [
+            490,
+            310,
+            656
+          ],
+          "bevel_mm": 9,
+          "material": "Black"
+        },
+        {
+          "label": "Top",
+          "type": "box",
+          "center_mm": [
+            0,
+            0,
+            678
+          ],
+          "size_mm": [
+            600,
+            400,
+            44
+          ],
+          "bevel_mm": 5,
+          "material": "Slate"
+        }
+      ]
+    },
+    "B": {
+      "proxy": false,
+      "parts": [
+        {
+          "label": "Base",
+          "type": "box",
+          "center_mm": [
+            0,
+            0,
+            328
+          ],
+          "size_mm": [
+            490,
+            310,
+            656
+          ],
+          "bevel_mm": 9,
+          "material": "Black"
+        },
+        {
+          "label": "Top",
+          "type": "box",
+          "center_mm": [
+            0,
+            0,
+            678
+          ],
+          "size_mm": [
+            600,
+            400,
+            44
+          ],
+          "bevel_mm": 5,
+          "material": "Slate"
+        }
+      ]
+    }
+  }
+}

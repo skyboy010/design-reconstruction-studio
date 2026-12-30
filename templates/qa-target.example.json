@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "SR-TEST",
+    "name": "Synthetic QA / not reference evidence",
+    "status": "intake",
+    "target_application": "blender",
+    "target_version": "verify-at-runtime",
+    "renderer": "CYCLES",
+    "canonical_units": "mm",
+    "coordinate_system": {
+      "origin": "CAD grid intersection A-1",
+      "x_axis": "plan-right",
+      "y_axis": "plan-up",
+      "z_axis": "vertical",
+      "handedness": "right",
+      "rotation_unit": "degrees"
+    },
+    "revision": "r01",
+    "tolerance_mm": 2,
+    "tolerance_deg": 0.5,
+    "fidelity": "strict"
+  },
+  "sources": [
+    {
+      "id": "SRC-001",
+      "path": "sources/cad/plan.dxf",
+      "media_type": "dxf",
+      "roles": [
+        "BASE_GEOMETRY"
+      ],
+      "building_id": "BLD-001",
+      "level_id": "LVL-001",
+      "authority": "high_for_dimensioned_plan_geometry",
+      "limitations": [],
+      "status": "registered"
+    },
+    {
+      "id": "SRC-002",
+      "path": "sources/panoramas/living-room.jpg",
+      "media_type": "equirectangular_panorama",
+      "roles": [
+        "OBJECT_GEOMETRY",
+        "MATERIAL_APPEARANCE",
+        "CAMERA_VIEW"
+      ],
+      "building_id": "BLD-001",
+      "level_id": "LVL-001",
+      "room_id": "RM-01",
+      "limitations": [
+        "unknown_metric_scale",
+        "occluded_back_surfaces"
+      ],
+      "status": "registered"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "BLD-001",
+      "name": "Building 1"
+    }
+  ],
+  "levels": [
+    {
+      "id": "LVL-001",
+      "building_id": "BLD-001",
+      "name": "Ground"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "RM-01",
+      "level_id": "LVL-001",
+      "name": "Living room",
+      "boundary_evidence": "SRC-001"
+    }
+  ],
+  "objects": [
+    {
+      "id": "SOFA-01",
+      "name": "Two-seat reference fixture",
+      "category": "furniture",
+      "room_id": "RM-01",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "identity_status": "visually_identified",
+      "evidence_class": "INFERRED",
+      "dimensions_mm": {
+        "width": 2200,
+        "depth": 900,
+        "height": 800
+      },
+      "transform_mm_deg": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visible_features": [
+        "two seats",
+        "narrow arms",
+        "linen texture"
+      ],
+      "unknown_features": [
+        "rear construction",
+        "underside"
+      ],
+      "status": "needs_measurement_or_estimate",
+      "material_ids": [
+        "Linen_Grey",
+        "Oak"
+      ],
+      "required_parts": {
+        "Seat": 2,
+        "Arm": 2
+      },
+      "provenance": {
+        "size.width": {
+          "class": "MEASURED",
+          "source": "SRC-001",
+          "note": "synthetic dimension, not real survey"
+        }
+      }
+    }
+  ],
+  "views": [],
+  "decisions": [],
+  "issues": [],
+  "outputs": [],
+  "qa": {
+    "status": "not_started",
+    "last_report": null
+  }
+}
