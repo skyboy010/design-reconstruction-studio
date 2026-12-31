@@ -33,6 +33,7 @@ The agent chooses the most suitable method for each task. Do not force a fixed m
    - render and image capture;
    - object listing, transforms, dimensions, materials, and scene validation.
 4. Select the mode that best fits the task:
+   - **Interactive mode:** only on explicit request, reuse a verified 3ds Max 2024 window and scoped working copy; see [interactive](interactive.md). For progress alone use [watch](watch.md).
    - **Live mode:** use only when a connected tool explicitly targets the already-open application session.
    - **Batch mode:** use a separate process for isolated, repeatable builds and renders.
    - **Hybrid mode:** build/test in batch, then import or open the approved result in the live session if supported.
@@ -136,6 +137,7 @@ Read `references/3d-application-execution.md`.
 - Prefer the user's existing target application and renderer unless the user requests a change.
 - Inspect the actual MCP tool catalog and tool schemas at runtime. Map capabilities to the task; do not assume tool names from another MCP project.
 - Use the live session only if the connector confirms it is the current interactive scene.
+- For interactive edits, inspect affected handles before and after each logical change. Treat a checkpoint as a new file, not permission to reload the user's scene.
 - Use batch mode for isolated builds, repeatable scripts, long-running jobs, and automated renders.
 - Use hybrid mode when it reduces risk and the connector supports reliable handoff.
 - Build in checkpoints. Save versioned files before major destructive operations.

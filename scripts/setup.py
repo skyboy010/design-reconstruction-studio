@@ -140,6 +140,10 @@ def main():
     printable=dict(skill=info["found"] or [str(info["target"])],connection=plan["action"],root=str(plan["current"] or a.root),
         blocked=sorted(info["denied"]),provided=sorted(info["provided"]),restricted_tools=sorted(info["tools"]),
         review=plan["manual"],routes=plan["routes"],new_paths=plan["changes"],standalone=a.standalone,
+        interactive="blocked" if "interactive" in info["denied"] else
+                    "review restrictions" if plan["manual"] or info["tools"] else
+                    "external: verify in client" if info["provided"] & {"interactive","max"} else
+                    "opt-in only: verify Max 2024 session separately",
         unresolved={h:v for h,v in candidates.items() if len(v)>1 and not detected[h] and h not in info["denied"]},
         media="blocked" if "media" in info["denied"] else "keep" if media.exists() else "optional: media command")
     print(json.dumps(printable,ensure_ascii=False,indent=2),flush=True)

@@ -21,9 +21,12 @@ def main():
     ap.add_argument("--name", default=None)
     ap.add_argument("--application", choices=["3ds_max", "blender", "other"], default="3ds_max")
     ap.add_argument("--force", action="store_true", help="Compatibility only. Never replace an existing manifest.")
-    ap.add_argument("--mode", choices=["batch", "watch", "live", "hybrid"], default="batch")
+    ap.add_argument("--mode", choices=["batch", "watch", "live", "hybrid", "interactive"], default="batch",
+                    help="Record a preference only; interactive requires 3ds Max 2024 and a user-enabled session.")
     ap.add_argument("--fidelity", choices=["strict", "adapt", "style"], default="strict")
     args = ap.parse_args()
+    if args.mode == "interactive" and args.application != "3ds_max":
+        ap.error("interactive is available only for --application 3ds_max (Windows, Max 2024)")
     root = Path(args.directory).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     for folder in FOLDERS:

@@ -19,6 +19,10 @@ def main():
         if k not in project: errors.append(f"Missing project.{k}")
     if project.get("canonical_units")!="mm": errors.append("canonical_units must be mm; convert at application boundaries.")
     if project.get("target_application") not in {"3ds_max","blender","other"}: errors.append("Invalid target_application.")
+    if project.get("requested_mode", "batch") not in ("batch", "watch", "live", "hybrid", "interactive"):
+        errors.append("Invalid requested_mode.")
+    if project.get("requested_mode") == "interactive" and project.get("target_application") != "3ds_max":
+        errors.append("interactive requires target_application=3ds_max (Windows, Max 2024).")
     for group in ["sources","buildings","levels","rooms","objects","views"]:
         arr=data.get(group,[])
         if not isinstance(arr,list): errors.append(f"{group} must be an array."); continue

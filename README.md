@@ -1,8 +1,8 @@
 # Design Reconstruction Studio
 
-**一套 Skill，从 CAD 和参考照片到可编辑工程，再到逐件验收。** Windows 本地工作站 · v1.0.0 · MIT
+**一套 Skill，从 CAD 和参考照片到可编辑工程，再到逐件验收。** Windows 本地工作站 · v1.1.0 · MIT
 
-[直接打开 SKILL.md](SKILL.md) · [下载正式版](https://github.com/skyboy010/design-reconstruction-studio/releases/tag/v1.0.0) · [安装与保护策略](references/setup.md) · [无资产库实战](references/no-library.md) · [实时看板](references/watch.md) · [建模规范](references/modeling-playbook.md)
+[直接打开 SKILL.md](SKILL.md) · [发行版本](https://github.com/skyboy010/design-reconstruction-studio/releases) · [安装与保护策略](references/setup.md) · [Max 常驻可视建模](references/interactive.md) · [实时看板](references/watch.md) · [建模规范](references/modeling-playbook.md)
 
 这里就是完整技能的根目录。它整合了 [Design Studio Setup](https://github.com/skyboy010/design-studio-setup) 的软件连接和 [Spatial Reconstruction Studio](https://github.com/skyboy010/spatial-reconstruction-studio) 的实物还原工作流。**不用先下载两个旧项目，也不用先有模型资产库。** 可与已部署的旧版共存；同一工程只用一个调度入口。
 
@@ -12,15 +12,16 @@
 |---|---|
 | 新电脑、已有 Blender 或 Max | 直接使用下面的 plan → test → install，核对宿主后添加缺失的本地服务。 |
 | 已装初代或部分应用 | 识别原 design_studio。复用现有连接，有把握才补缺少的路径，不重装原服务。 |
+| 已打开 3ds Max 2024，要当场看修改 | 使用 [interactive](references/interactive.md)。连接一次，后续编辑复用同一个窗口，不需要更换已有的批处理服务。 |
 | 已有自定义 MCP、禁用部分软件 | 把其他客户端配置或明确策略传给 plan 和 install；不能识别的别名先标为已有或屏蔽。 |
 | 没有软件，只想整理参考与验收 | 使用 install --skill-only；无需启动应用。后续可以再补工作站。 |
 
 ## Windows 快速开始
 
-64 位 Python 3.12+、PowerShell。使用 Git，或下载 [独立技能 ZIP](https://github.com/skyboy010/design-reconstruction-studio/releases/download/v1.0.0/design-reconstruction-studio-1.0.0.zip) 与 [SHA-256](https://github.com/skyboy010/design-reconstruction-studio/releases/download/v1.0.0/design-reconstruction-studio-1.0.0.zip.sha256)，核验后解压。使用 ZIP 时从包含 SKILL.md 的目录开始，跳过前两行。
+64 位 Python 3.12+、PowerShell。以下命令获取主分支；如需固定版本，也可从[发行页](https://github.com/skyboy010/design-reconstruction-studio/releases)选取对应版本的独立技能 ZIP，按同版 SHA-256 核验后解压。使用 ZIP 时从包含 SKILL.md 的目录开始，跳过前两行。常驻模式需要技能 v1.1.0 或更新版本。
 
 ```powershell
-git clone --branch v1.0.0 --depth 1 https://github.com/skyboy010/design-reconstruction-studio.git
+git clone --branch main --depth 1 https://github.com/skyboy010/design-reconstruction-studio.git
 Set-Location .\design-reconstruction-studio
 py -3.12 -I -B -X utf8 scripts/setup.py plan
 py -3.12 -I -B -X utf8 scripts/setup.py test
@@ -28,7 +29,7 @@ py -3.12 -I -B -X utf8 scripts/setup.py test
 py -3.12 -I -B -X utf8 scripts/setup.py install
 ```
 
-如果习惯用支持 GitHub 的技能安装器，请直接提供本仓库 URL，技能名为 `design-reconstruction-studio`。根目录 [SKILL.md 原文](https://raw.githubusercontent.com/skyboy010/design-reconstruction-studio/v1.0.0/SKILL.md) 只适合阅读，**不要单独下载这一个文件**。第三方技能安装器仅负责放入文件；工作站配置仍从 plan 开始。
+如果习惯用支持 GitHub 的技能安装器，请直接提供本仓库 URL，技能名为 `design-reconstruction-studio`。根目录 [SKILL.md 原文](https://raw.githubusercontent.com/skyboy010/design-reconstruction-studio/main/SKILL.md) 只适合阅读，**不要单独下载这一个文件**。第三方技能安装器仅负责放入文件；工作站配置仍从 plan 开始。已有 v1.0.0 时见[保留本机修改的升级方法](references/setup.md)，不要覆盖安装。
 
 若客户项目不在当前目录，传 `--project 'D:\我的项目'` 读取对应项目层规则。其他客户端传 `--client-config 'D:\配置\client.json'`。全局与项目规则、禁用、工具白名单始终优先；配置不可读或用户有额外限制时不猜测。参见 [旧版补齐、禁用策略、媒体依赖与卸载](references/setup.md)。需要图片、全景或 DXF 辅助且同意下载依赖时另运行 `scripts/setup.py media`。安装器不代装建模软件或授权。
 
@@ -47,8 +48,21 @@ py -3.12 -I -B -X utf8 scripts/setup.py install
 |---|---|---|
 | batch 后台交付 | 独立工程、批量建模、渲染与回读 | Blender 等可无窗口；Max 桌面实例、AE 等可能出现窗口。要求严格无界面时先检查，不偷偷换软件。 |
 | [watch 观看进度](references/watch.md) | 本地 HTML 自刷新，看阶段、灰模、材质图与回执 | 不开放端口、不接管桌面。没有上报的旧脚本显示有限日志和状态，不猜百分比。 |
+| [interactive 常驻可视建模](references/interactive.md) | 在同一个 Max 视口里创建几何、改尺寸、整体位移、赋材质并测量 | 仅 Windows + 3ds Max 2024，默认只读。用户在专用副本授权，支持暂停和断开。不接受任意脚本。 |
 | [live 手动微调](references/live.md) | 用户主动在专用副本开启 Blender/Max 单选检查与确认位移 | 实验功能，单次不超过 100 mm。不是任意实时编辑或远程桌面，不自动保存。 |
 | hybrid 混合 | 批处理小样后由用户打开副本，局部微调并记录新版本 | 不会自动写回原件。 |
+
+### 在已经打开的 Max 里试一次
+
+1. 先在 Max 中将工程**另存为新的工作副本**，例如 `demo.sr-edit.max`。在该窗口通过 **Scripting → Run Script** 手动运行技能目录里的 [live/interactive_max.py](live/interactive_max.py)，默认只读。
+2. 选择需要一起移动的独立静态部件，在面板核对 PID、完整路径和单位，再授权这些对象。只移动现有对象不需要新建权限。
+3. 在对话中明确选定该会话，例如：
+
+   > 使用 $design-reconstruction-studio 的 interactive 模式。连接我指定的 Max 工作副本，先报选中对象和净距。把英文整行（含字面、背板和灯片）沿世界 Z 轴上移 108 mm，中文不动。回读前后位置，停在当前视口，不保存、不再开 Max。
+
+4. 继续对话即可分轮修改。手改前先暂停，恢复后让助手重读。完成后按需另存版本并断开，Max 保持打开。参见[命令示例、支持的几何和故障恢复](references/interactive.md)。
+
+复用窗口可以避免逐次启动和退出 Max；它仍会占用内存，不代表渲染、Token 或电费按同一比例下降。
 
 ## 实际案例：不采购模型，怎样做出可以判错的成果？
 

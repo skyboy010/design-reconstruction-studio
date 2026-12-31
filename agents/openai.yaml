@@ -1,4 +1,4 @@
 interface:
-  display_name: "设计工作站 · 空间重建与验收"
-  short_description: "增量接入已有软件，按 CAD 和多视图参考建模，查看阶段预览与逐件还原偏差"
-  default_prompt: "用 $design-reconstruction-studio 检查现有连接和禁用项，按图纸锁定空间，为最重要的参考物件做可编辑小样与回读对照。"
+  display_name: "cad建模还原参考系统 · 设计工作站"
+  short_description: "按 CAD 与多视图建模，支持 Max 常驻可视编辑、后台作业和逐件回读验收"
+  default_prompt: "用 $design-reconstruction-studio 检查现有连接和禁用项，按图纸制作可编辑小样并回读对照。若我明确要求在 3ds Max 2024 窗口实时修改，先核对指定会话与工作副本。"

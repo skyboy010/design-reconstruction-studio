@@ -62,6 +62,23 @@ class TestInstall(unittest.TestCase):
         self.cfg.write_text('[[skills.config]]\npath="'+self.skill.as_posix()+'"\nenabled=false\n',"utf8")
         self.call("install",code=1)
         self.assertFalse(self.skill.exists())
+    def test_interactive_policy_is_opt_in_and_inherits_denials(self):
+        policy=self.cd/(NAME+".json")
+        for key in ("skill","max","design_studio","live","interactive"):
+            with self.subTest(key=key):
+                policy.write_text(json.dumps({"blocked":[key]}),"utf8")
+                plan=json.loads(self.call("plan"))
+                self.assertEqual(plan["interactive"],"blocked")
+                self.assertIn("interactive",plan["blocked"])
+                if key=="interactive":
+                    self.assertNotIn("live",plan["blocked"])
+                    self.assertNotIn("max",plan["blocked"])
+        policy.write_text('{"provided":["interactive"]}',"utf8")
+        self.assertIn("external",json.loads(self.call("plan"))["interactive"])
+        policy.write_text('{}',"utf8")
+        self.assertIn("opt-in",json.loads(self.call("plan"))["interactive"])
+        self.assertFalse(self.skill.exists())
+        self.assertFalse(self.base.exists())
     def test_external_policy(self):
         alt=self.home/"client.json"
         alt.write_text('{"mcpServers":{"blender-mcp":{"command":"keep"}}}')

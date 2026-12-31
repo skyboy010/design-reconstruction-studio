@@ -47,6 +47,9 @@ Never run two bridges on conflicting ports or allow multiple agents to mutate th
 
 ## Modes
 
+### Interactive (Windows, 3ds Max 2024)
+Only for explicit same-window editing requests. See [interactive](interactive.md). Bind the selected session, PID, exact copy path and units before inspecting handles. Only the user may grant write scope on a saved `.sr-edit.max` copy. Keep the same window, submit bounded JSON changes with fresh fingerprints and revision, and retrieve the original receipt on timeout. Do not turn individual edits into batch jobs. For progress only, use [watch](watch.md).
+
 ### Live
 Only when the tool confirms it targets the intended application and the user-designated working copy. For the bundled limited manual sessions, follow references/live.md; they never save, import, or run arbitrary scripts. Inspect scene and selection first. Create named undo/checkpoint before edits. Read back the changed objects. Save only if a save tool exists and the user authorized saving.
 

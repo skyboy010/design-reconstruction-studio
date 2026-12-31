@@ -5,6 +5,7 @@
     "name": "Example multi-room reconstruction",
     "status": "intake",
     "target_application": "3ds_max",
+    "requested_mode": "batch",
     "target_version": "verify-at-runtime",
     "renderer": "Corona 12 (verify-at-runtime)",
     "canonical_units": "mm",

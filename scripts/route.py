@@ -4,7 +4,7 @@ from pathlib import Path
 
 NAME = "design-reconstruction-studio"
 HOSTS = ("blender","max","sketchup","ae","autocad")
-FEATURES = set(HOSTS) | {"design_studio","live","watch","media","vray","corona","skill","batch"}
+FEATURES = set(HOSTS) | {"design_studio","live","interactive","watch","media","vray","corona","skill","batch"}
 ALIASES = {"blender":"blender","3dsmax":"max","max":"max","maxmcp":"max","sketchup":"sketchup",
            "autocad":"autocad","aftereffects":"ae","ae":"ae","vray":"vray","corona":"corona",
            "designstudio":"design_studio"}
@@ -31,6 +31,12 @@ def strings(data,allowed=None):
     values=set(data)
     if allowed is not None and values-allowed:raise ValueError("Unknown policy identifiers: "+str(values-allowed))
     return values
+
+def expand_denials(denied):
+    if "max" in denied:denied.update(("vray","corona"))
+    if "design_studio" in denied:denied.update(("live","batch"))
+    # An existing ban on real-time access must also cover the new, broader mode.
+    if denied & {"skill","max","live"}:denied.add("interactive")
 
 def inspect_state(args):
     home=Path.home()
@@ -98,11 +104,8 @@ def inspect_state(args):
                 for n,t in row.get("tools",{}).items():
                     if t.get("enabled") is False or t.get("approval_mode") in ("deny","disabled","never"):restricted.add(n)
                 services.append((path,name,row))
-    if "max" in denied:denied.update(("vray","corona"))
-    if "design_studio" in denied:denied.add("batch")
+    expand_denials(denied)
     if "batch" in provided:provided.add("design_studio")
-    # A known service blocked by the user is not a missing connection.
-    if "design_studio" in denied:denied.add("live")
     if len(services)>1:manual.append("Multiple workstation definitions; no automatic changes")
     return dict(cd=cd,cfg=cfg,target=target,found=found,denied=denied,provided=provided,tools=restricted,
                 services=services,manual=manual,overrides=overrides,policies=policies,sources=sources)
@@ -129,8 +132,7 @@ def choose(state,detected,root,assets):
                     allowed_patch=(path==state["cfg"] and name=="design_studio" and
                         hashlib.sha256(exe.read_bytes()).hexdigest() in stock and not state["tools"])
                     denied.update(strings(existing.get("_blocked",[]),FEATURES))
-    if "max" in denied:denied.update(("vray","corona"))
-    if "design_studio" in denied:denied.update(("live","batch"))
+    expand_denials(denied)
     if not services and "design_studio" not in denied and root.exists():manual.append("Existing runtime without matching registration: keep and inspect")
     if not services and "design_studio" not in denied and (Path(os.environ.get("LOCALAPPDATA",Path.home()))/"DesignStudio/studio/apps.json").is_file():
         manual.append("Existing unregistered DesignStudio installation: review before creating a service")

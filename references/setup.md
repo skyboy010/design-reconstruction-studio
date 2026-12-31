@@ -18,6 +18,10 @@ py -3.12 -I -B -X utf8 scripts/setup.py install
 - `--root 'D:\MyStudio'` 为新运行目录，后续保持一致。`--set 'blender=D:\Apps\Blender\blender.exe'` 指定可信本机版本，可重复。键为 blender、max、sketchup、ae、autocad、autocad_template；后两者需要配套 accoreconsole.exe 和毫米制 DWT。多版本请明确核对路径，未能确定不会安装。V-Ray/Corona 依赖被选中的 Max 和已授权插件，不能当作独立程序装入。
 - 可选媒体处理：检查既有环境，确需 DXF、全景、图片工具且允许从 PyPI 下载时用 `py -3.12 -I -B -X utf8 scripts/setup.py media`。仅新建隔离虚拟环境，复用前代默认的 `%LOCALAPPDATA%\SpatialReconstructionStudio\env-0.3.0` 命名。已有目录保持不动，需手动检查依赖状态。版本快照针对 Python 3.12，其他解释器可另建环境。抽帧另需 FFmpeg。无网络或用户屏蔽媒体时跳过。用户授权完整安装且需要媒体时，若无现成环境再执行此步。
 
+## 从 v1.0.0 升级技能
+
+安装器发现已有不同版本或本机改动会停止，不会原地覆盖。先在技能搜索目录之外获取完整新版，运行新版 `scripts/setup.py test` 和带项目路径的 `plan --skill-only`。确认配置和技能来源，停止旧会话，备份旧版整个技能目录到搜索目录之外，单独比较自定义内容。只在用户明确要升级时移出旧目录，重新检查 plan，然后以相同参数 `install --skill-only`。不删除或重装已配置的 MCP、工作站、媒体环境和用户工程。失败时保留新版供排查并恢复旧目录，不让两个版本同时被发现。新对话重新确认技能版本；已有 Max 窗口须由用户手动启用新脚本。
+
 ## 已有连接、部分安装、明确屏蔽
 
 支持读取用户级 Codex 配置和 `--project` 指定目录及其上层的 .codex/config.toml（默认从当前目录开始）。实际客户项目不在下载目录时必须指明。另用 `--client-config 'D:\配置\client.json'` 标明其他客户端已有的 mcpServers、servers 或 mcp_servers 配置，可重复；只读，不自动修改这些客户端。无需发送完整配置。优先使用实际工具发现，不从“命令存在”推断连接已可用。
@@ -31,9 +35,9 @@ py -3.12 -I -B -X utf8 scripts/setup.py install
 {"blocked":["ae","live"],"provided":["sketchup"],"confirmed_missing":[]}
 ```
 
-`blocked` 指明确禁止，`provided` 指已有自定义连接、无需再配置；支持 blender、max、sketchup、autocad、ae、vray、corona、design_studio、batch、watch、live、media、skill。禁止 max 同时禁止两种渲染器。`confirmed_missing` 只在用户明确确认旧 apps.json 的空值表示未安装而非禁用时列相应宿主；不能推翻 blocked。对未知连接先询问，不提权、不复制第二套连接绕行。
+`blocked` 指明确禁止，`provided` 指已有自定义连接、无需再配置；支持 blender、max、sketchup、autocad、ae、vray、corona、design_studio、batch、watch、live、interactive、media、skill。禁止 max 同时禁止两种渲染器。禁止 skill、max、design_studio 或 live 时也禁止 interactive；仅禁止 interactive 不改变旧的 live 范围。`confirmed_missing` 只在用户明确确认旧 apps.json 的空值表示未安装而非禁用时列相应宿主；不能推翻 blocked。对未知连接先询问，不提权、不复制第二套连接绕行。
 
-**安装政策不是系统沙箱。** 本包不修改第三方服务权限。已存在的第三方连接、手动脚本和任意宿主脚本无法由安装工具强制管控；执行前必须重新看当前约束和可用工具。不要用 shell、别名或其他连接绕开禁用项。实际禁用请保留在客户端和原软件中。watch 与 live 不自动启动。
+**安装政策不是系统沙箱。** 本包不修改第三方服务权限。已存在的第三方连接、手动脚本和任意宿主脚本无法由安装工具强制管控；执行前必须重新看当前约束和可用工具。不要用 shell、别名或其他连接绕开禁用项。实际禁用请保留在客户端和原软件中。watch、live 与 [interactive](interactive.md) 不自动启动。plan 的 interactive 字段只报告策略和待检查项，不探测正在运行的窗口，也不授予写权限。
 
 ## 验证与撤回
 
